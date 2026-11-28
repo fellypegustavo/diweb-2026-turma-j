@@ -1,0 +1,370 @@
+/* ==========================================================
+   Fio & Forja — folha de estilo única para as 4 páginas
+   Abordagem "mobile first": o estilo base é o do celular;
+   as media queries no final ampliam o layout para telas maiores.
+   ========================================================== */
+
+/* ---------- 1. Variáveis (paleta e medidas) ---------- */
+:root {
+  --tinta: #16202a;      /* fundo do cabeçalho/rodapé e textos fortes */
+  --aco: #4a5a68;        /* textos secundários */
+  --aco-claro: #d5dbe0;  /* bordas e linhas */
+  --papel: #f3f5f6;      /* fundo da página */
+  --branco: #ffffff;     /* fundo dos cartões */
+  --latao: #a9832f;      /* cor de destaque (botões, preços) */
+  --latao-escuro: #856521;
+  --oliva: #3f4a3a;      /* faixa de destaque secundária */
+
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --fonte-texto: "Source Sans 3", Arial, Helvetica, sans-serif;
+
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2.5rem;
+  --raio: 4px;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--papel);
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  margin: 0 0 var(--espaco-2);
+}
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 var(--espaco-2); max-width: 65ch; }
+
+a { color: var(--latao-escuro); }
+a:hover { color: var(--tinta); }
+
+:focus-visible {
+  outline: 3px solid var(--latao);
+  outline-offset: 2px;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- 3. Cabeçalho e navegação (igual em todas as páginas) ---------- */
+.topo {
+  background: var(--tinta);
+  color: var(--papel);
+  padding: var(--espaco-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--papel);
+  text-decoration: none;
+}
+.logo span { color: var(--latao); }
+
+.topo nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-1) var(--espaco-2);
+}
+
+.topo nav a {
+  color: var(--papel);
+  text-decoration: none;
+  padding: 0.35rem 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+.topo nav a:hover,
+.topo nav a[aria-current="page"] {
+  border-bottom-color: var(--latao);
+  color: var(--branco);
+}
+
+/* ---------- 4. Estrutura geral ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--espaco-3) var(--espaco-2);
+}
+
+main > section { margin-bottom: var(--espaco-4); }
+
+.faixa-aviso {
+  max-width: none;   /* anula o limite de 65ch da regra "p" */
+  margin: 0;
+  background: var(--oliva);
+  color: var(--papel);
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 0.5rem var(--espaco-2);
+}
+
+/* ---------- 5. Marcadores de imagem ----------
+   Troque cada <div class="img-lugar"> por <img src="..." alt="...">
+   mantendo a classe "img-lugar" na imagem para conservar a proporção. */
+.img-lugar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--espaco-2);
+  background: var(--aco-claro);
+  color: var(--aco);
+  border: 2px dashed var(--aco);
+  border-radius: var(--raio);
+  font-size: 0.9rem;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+}
+/* Quando o marcador vira uma imagem real (<img class="img-lugar">):
+   tira a moldura tracejada, o fundo e o espaço interno, e a foto
+   preenche todo o quadro cortando o excesso, sem deformar. */
+img.img-lugar {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  object-fit: cover;
+}
+.img-lugar.larga { aspect-ratio: 16 / 7; min-height: 180px; }
+.img-lugar.quadrada { aspect-ratio: 1 / 1; }
+
+/* ---------- 6. Hero (primeira dobra da home) ---------- */
+.hero {
+  display: grid;
+  gap: var(--espaco-3);
+  align-items: center;
+}
+.hero p { font-size: 1.15rem; color: var(--aco); }
+
+/* ---------- 7. Botões ---------- */
+.botao {
+  display: inline-block;
+  background: var(--latao);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--raio);
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+}
+.botao:hover { background: var(--latao-escuro); color: var(--branco); }
+.botao.secundario {
+  background: transparent;
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+}
+.botao.secundario:hover { background: var(--tinta); color: var(--papel); }
+
+/* ---------- 8. Grades de cartões ---------- */
+.grade {
+  display: grid;
+  gap: var(--espaco-3);
+  grid-template-columns: 1fr;
+}
+
+.cartao {
+  background: var(--branco);
+  border: 1px solid var(--aco-claro);
+  border-radius: var(--raio);
+  padding: var(--espaco-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+.cartao h3 { margin-bottom: 0; }
+.cartao p { margin: 0; font-size: 0.95rem; color: var(--aco); }
+.cartao .botao { margin-top: auto; text-align: center; }
+
+.preco {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--latao-escuro);
+}
+.preco small { font-size: 0.9rem; color: var(--aco); font-weight: 400; }
+
+.etiqueta {
+  align-self: flex-start;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* ---------- 9. Tabelas ----------
+   O <div class="tabela-rolagem"> permite rolar a tabela de lado
+   no celular, sem quebrar o layout da página. */
+.tabela-rolagem { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--branco);
+  font-size: 0.95rem;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding: var(--espaco-1) 0;
+}
+th, td {
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--aco-claro);
+}
+thead th { background: var(--tinta); color: var(--papel); }
+tbody tr:nth-child(even) { background: var(--papel); }
+th[scope="row"] { font-weight: 700; width: 38%; }
+
+/* ---------- 10. Formulários ---------- */
+.formulario {
+  background: var(--branco);
+  border: 1px solid var(--aco-claro);
+  border-radius: var(--raio);
+  padding: var(--espaco-3);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.campo { margin-bottom: var(--espaco-2); }
+
+label,
+legend { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--aco);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--tinta);
+}
+
+fieldset {
+  border: 1px solid var(--aco-claro);
+  border-radius: var(--raio);
+  margin: 0 0 var(--espaco-2);
+  padding: var(--espaco-1) var(--espaco-2) var(--espaco-2);
+}
+fieldset label { font-weight: 400; display: flex; gap: 0.5rem; align-items: center; margin: 0.3rem 0; }
+
+.ajuda { font-size: 0.85rem; color: var(--aco); margin: 0.3rem 0 0; }
+.rodape-form { text-align: center; margin: var(--espaco-2) 0 0; font-size: 0.95rem; }
+
+/* ---------- 11. Página de produto ---------- */
+.produto {
+  display: grid;
+  gap: var(--espaco-3);
+}
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-1);
+  margin-top: var(--espaco-1);
+}
+.miniaturas .img-lugar { font-size: 0.75rem; padding: 0.3rem; }
+
+.lista-cuidados { padding-left: 1.2rem; }
+.lista-cuidados li { margin-bottom: 0.4rem; }
+
+/* ---------- 12. Rodapé (igual em todas as páginas) ---------- */
+.rodape {
+  background: var(--tinta);
+  color: var(--aco-claro);
+  padding: var(--espaco-3) var(--espaco-2);
+  font-size: 0.9rem;
+}
+.rodape-colunas {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--espaco-2);
+}
+.rodape h2 { font-size: 1.15rem; color: var(--papel); margin-bottom: 0.4rem; }
+.rodape p { margin: 0; }
+.rodape ul { list-style: none; margin: 0; padding: 0; }
+.rodape a { color: var(--aco-claro); }
+.rodape a:hover { color: var(--latao); }
+.rodape .direitos {
+  max-width: 1100px;
+  margin: var(--espaco-2) auto 0;
+  padding-top: var(--espaco-2);
+  border-top: 1px solid var(--aco);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================
+   MEDIA QUERIES — ampliam o layout conforme a largura da tela
+   ========================================================== */
+
+/* Tablets (a partir de 600px) */
+@media (min-width: 600px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.1rem; }
+
+  .grade { grid-template-columns: repeat(2, 1fr); }
+  .rodape-colunas { grid-template-columns: repeat(2, 1fr); }
+  .formulario { padding: var(--espaco-4); }
+}
+
+/* Desktop (a partir de 900px) */
+@media (min-width: 900px) {
+  h1 { font-size: 3.6rem; }
+
+  .topo {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--espaco-2) var(--espaco-4);
+  }
+
+  main { padding: var(--espaco-4) var(--espaco-3); }
+
+  .hero { grid-template-columns: 1.1fr 1fr; }
+  .grade { grid-template-columns: repeat(3, 1fr); }
+  .grade.quatro { grid-template-columns: repeat(4, 1fr); }
+
+  .produto { grid-template-columns: 1fr 1fr; align-items: start; }
+  .rodape-colunas { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* Respeita quem prefere menos animação (não usamos animações, mas é boa prática) */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; transition: none; }
+}
